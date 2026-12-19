@@ -90,7 +90,6 @@ class FridgeService:
         self._commit()
         logger.info("Kidobott termék: %s (id=%s)", name, product_id)
 
-
     # --- a szabály meghívása ------------------------------------------
 
     def shopping_list(

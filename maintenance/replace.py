@@ -36,6 +36,7 @@ DEPLOY_FAILED = {"build_failed", "update_failed", "pre_deploy_failed", "canceled
 
 EXTERNAL_ACCESS = [{"cidrBlock": "0.0.0.0/0", "description": "karbantarto"}]
 
+
 class ReplaceError(Exception):
     """A csere nem folytatható; a karbantartási mód érvényben marad."""
 

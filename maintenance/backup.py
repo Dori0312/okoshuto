@@ -26,6 +26,7 @@ BACKUP_FORMAT_VERSION = 1
 class TargetNotEmptyError(RuntimeError):
     """A céladatbázisban már vannak alkalmazási adatok."""
 
+
 # A sorrend számít: előbb a hivatkozott tábla, utána a hivatkozó (idegen kulcsok).
 TABLES = [Category, Product, ConsumptionLog]
 

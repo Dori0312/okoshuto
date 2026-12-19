@@ -41,6 +41,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Okoshűtő API", lifespan=lifespan)
 
+
 def require_writable() -> None:
     """Karbantartási módban (MAINTENANCE_MODE=true) minden adatírást elutasít."""
     if get_settings().maintenance_mode:
@@ -101,20 +102,20 @@ def get_product(product_id: int, service: FridgeService = Depends(get_service)) 
     status_code=status.HTTP_201_CREATED,
     dependencies=[Depends(require_writable)],
 )
-
 def create_product(data: ProductCreate, service: FridgeService = Depends(get_service)) -> ProductOut:
     """Új termék felvétele."""
     return ProductOut.from_model(service.create_product(data), date.today())
+
 
 @app.delete(
     "/products/{product_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     dependencies=[Depends(require_writable)],
 )
-
 def delete_product(product_id: int, service: FridgeService = Depends(get_service)) -> None:
     """Termék törlése (kidobás) a fogyasztási naplójával együtt."""
     service.delete_product(product_id)
+
 
 @app.post(
     "/products/{product_id}/consumptions",
@@ -136,6 +137,7 @@ def shopping_list(
     """Bevásárlólista a témaspecifikus szabály alapján."""
     items = service.shopping_list(reference_date or date.today())
     return [ShoppingItemOut.model_validate(item) for item in items]
+
 
 @app.get("/categories", response_model=list[CategoryOut])
 def list_categories(service: FridgeService = Depends(get_service)) -> list[CategoryOut]:

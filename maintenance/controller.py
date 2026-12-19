@@ -142,6 +142,7 @@ async def show_resources(settings: MaintenanceSettings) -> None:
             )
     logger.info("Aktív adatbázis a vezérlő szerint: %s", active_postgres_id(settings))
 
+
 async def preflight(settings: MaintenanceSettings) -> None:
     """Nem romboló előzetes próba: a csere összes Render-művelete a törlés és a létrehozás kivételével."""
     source_id = active_postgres_id(settings)

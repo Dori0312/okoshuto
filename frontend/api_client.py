@@ -39,7 +39,6 @@ class ApiClient:
         self._request("DELETE", f"/products/{product_id}")
         return True
 
-
     def add_consumption(
         self, product_id: int, amount: float, consumed_on: date
     ) -> dict[str, Any]:

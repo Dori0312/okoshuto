@@ -70,7 +70,6 @@ class RenderClient:
         items = await self._request("GET", "/postgres", params={"limit": 100})
         return [item.get("postgres", item) for item in items]
 
-
     async def create_postgres(self, spec: dict[str, Any]) -> dict[str, Any]:
         """Új PostgreSQL-példány létrehozása (név, tulajdonos, csomag, verzió, régió...)."""
         return await self._request("POST", "/postgres", json=spec)
