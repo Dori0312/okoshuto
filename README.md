@@ -188,11 +188,14 @@ A teljes cserepróba naplója a [`docs/csereproba_naplo.log`](docs/csereproba_na
 fájlban van.
 
 November 25-én az ütemezőt 2 perces időközzel és 19:45-re tervezett karbantartással
-indítottam. Néhány `NINCS_TEENDŐ` eredményű ellenőrzés után a tervezett időpont
-után magától elindította a cserét. A karbantartási mód, a mentés, a régi adatbázis
-törlése és az új létrehozása lefutott, de a visszaállítás nem tudott kapcsolódni az
-új adatbázishoz (`SSL connection has been closed unexpectedly`).
-
+indítottam. 19:45 előtt az ellenőrzések `NINCS_TEENDŐ` eredményt adtak, utána
+`CSERE_SZÜKSÉGES`-t, de mivel nem adtam meg előzetes engedélyt, a program csak
+figyelmeztetett, és nem csinált semmit. Az engedély (`REPLACE_CONFIRM_DELETE`)
+beállítása után újraindítottam az ütemezőt, ami 20:03-kor az első ellenőrzésnél
+elindította a cserét. A karbantartási mód, a mentés, a régi adatbázis törlése és
+az új létrehozása lefutott, de a visszaállítás nem tudott kapcsolódni az új
+adatbázishoz (`SSL connection has been closed unexpectedly`), és egy azonnali
+`--resume` is ugyanígy elakadt.
 Kiderült, hogy az API-val létrehozott adatbázis alapból minden külső kapcsolatot
 tilt, a régit pedig még a felületen hoztam létre, ahol ez engedélyezve volt. A program
 a hibánál leállt, a karbantartási mód bekapcsolva maradt, a mentés és az állapot
