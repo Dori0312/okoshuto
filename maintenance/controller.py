@@ -26,7 +26,7 @@ from maintenance.backup import backup_and_verify
 from maintenance.config import MaintenanceSettings
 from maintenance.decisions import Action, DbStatus, Decision, decide, parse_render_datetime
 from maintenance.render_api import RenderApiError, RenderClient
-from maintenance.replace import ReplaceError, run_replace
+from maintenance.replace import ReplaceError, redeploy, run_replace
 from maintenance.state import (
     SCHEDULER_LOCK_FILE,
     STATE_FILE,
@@ -142,6 +142,31 @@ async def show_resources(settings: MaintenanceSettings) -> None:
             )
     logger.info("Aktív adatbázis a vezérlő szerint: %s", active_postgres_id(settings))
 
+async def preflight(settings: MaintenanceSettings) -> None:
+    """Nem romboló előzetes próba: a csere összes Render-művelete a törlés és a létrehozás kivételével."""
+    source_id = active_postgres_id(settings)
+    async with RenderClient(
+        settings.render_api_key, settings.http_timeout, settings.max_retries
+    ) as render:
+        service = await render.get_service(settings.render_service_id)
+        logger.info("1/4 Backend elérhető: %s", service.get("name"))
+        source = await render.get_postgres(source_id)
+        owner_id = (source.get("owner") or {}).get("id") or settings.render_owner_id
+        logger.info(
+            "2/4 Adatbázis: %s | állapot: %s | csomag: %s | régió: %s | verzió: %s | "
+            "adatbázisnév: %s | tulajdonos: %s",
+            source.get("name"), source.get("status"), source.get("plan"), source.get("region"),
+            source.get("version"), source.get("databaseName"), owner_id,
+        )
+        if not owner_id:
+            raise ReplaceError("A tulajdonos azonosítója ismeretlen; add meg a .env-ben: RENDER_OWNER_ID")
+        await render.get_postgres_connection_info(source_id)
+        logger.info("3/4 A kapcsolódási adatok lekérdezhetők.")
+        await render.set_env_var(settings.render_service_id, "MAINTENANCE_MODE", "false")
+        await redeploy(render, settings)
+        logger.info("4/4 Környezeti változó beállítható; az újratelepítés elindítható és követhető.")
+    logger.info("Az előzetes próba sikeres: a csere indítható.")
+
 
 async def replace_database(settings: MaintenanceSettings, confirm_delete: str | None, resume: bool) -> None:
     """Az adatbázis-csere indítása vagy folytatása, zárolással (egyszerre csak egy fut)."""
@@ -214,8 +239,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Az Okoshűtő karbantartó vezérlője")
     parser.add_argument(
         "command",
-        choices=["check", "resources", "backup", "replace", "run"],
-        help="check: állapot; resources: erőforrások; backup: mentés; "
+        choices=["check", "resources", "backup", "preflight", "replace", "run"],
+        help="check: állapot; resources: erőforrások; backup: mentés; preflight: előzetes próba; "
              "replace: adatbázis-csere; run: időzített ellenőrzés",
     )
     parser.add_argument("--confirm-delete", metavar="DPG_ID", help="engedély a régi példány törlésére")
@@ -237,6 +262,8 @@ def main() -> int:
             asyncio.run(show_resources(settings))
         elif args.command == "backup":
             asyncio.run(run_backup(settings))
+        elif args.command == "preflight":
+            asyncio.run(preflight(settings))
         elif args.command == "replace":
             asyncio.run(replace_database(settings, args.confirm_delete, args.resume))
         elif args.command == "run":

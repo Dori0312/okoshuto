@@ -1,0 +1,495 @@
+2026-11-25 19:22:31,539 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-25 19:22:31,539 INFO apscheduler.scheduler: Added job "scheduled_check" to job store "default"
+2026-11-25 19:22:31,540 INFO apscheduler.scheduler: Scheduler started
+2026-11-25 19:22:31,540 INFO okoshuto.maintenance: Ütemező elindult: ellenőrzés 2 percenként. Leállítás: Ctrl+C
+2026-11-25 19:22:31,540 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:24:31 CET)" (scheduled at 2026-11-25 18:22:31.539831+00:00)
+2026-11-25 19:22:32,058 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:22:32,059 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:22:32,121 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:22:32,125 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:22:32,126 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:22:32,126 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:24:31 CET)" executed successfully
+2026-11-25 19:24:31,559 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:26:31 CET)" (scheduled at 2026-11-25 19:24:31.539831+01:00)
+2026-11-25 19:24:31,683 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:24:31,688 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:24:32,015 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:24:32,017 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:24:32,019 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:24:32,019 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:26:31 CET)" executed successfully
+2026-11-25 19:26:31,564 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:28:31 CET)" (scheduled at 2026-11-25 19:26:31.539831+01:00)
+2026-11-25 19:26:31,715 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:26:31,734 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:26:32,038 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:26:32,047 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:26:32,049 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:26:32,049 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:28:31 CET)" executed successfully
+2026-11-25 19:28:31,552 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:30:31 CET)" (scheduled at 2026-11-25 19:28:31.539831+01:00)
+2026-11-25 19:28:31,748 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:28:31,754 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:28:32,034 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:28:32,045 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:28:32,052 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:28:32,056 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:30:31 CET)" executed successfully
+2026-11-25 19:30:31,558 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:32:31 CET)" (scheduled at 2026-11-25 19:30:31.539831+01:00)
+2026-11-25 19:30:31,731 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:30:31,741 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:30:32,066 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:30:32,076 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:30:32,087 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:30:32,089 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:32:31 CET)" executed successfully
+2026-11-25 19:32:31,548 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:34:31 CET)" (scheduled at 2026-11-25 19:32:31.539831+01:00)
+2026-11-25 19:32:31,707 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:32:31,710 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:32:32,024 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:32:32,026 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:32:32,026 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:32:32,031 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:34:31 CET)" executed successfully
+2026-11-25 19:34:31,547 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:36:31 CET)" (scheduled at 2026-11-25 19:34:31.539831+01:00)
+2026-11-25 19:34:31,696 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:34:31,699 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:34:31,977 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:34:31,980 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:34:31,983 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:34:31,983 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:36:31 CET)" executed successfully
+2026-11-25 19:36:31,545 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:38:31 CET)" (scheduled at 2026-11-25 19:36:31.539831+01:00)
+2026-11-25 19:36:31,660 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:36:31,660 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:36:31,998 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:36:31,998 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:36:32,000 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:36:32,000 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:38:31 CET)" executed successfully
+2026-11-25 19:38:31,555 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:40:31 CET)" (scheduled at 2026-11-25 19:38:31.539831+01:00)
+2026-11-25 19:38:31,698 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:38:31,703 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:38:32,042 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:38:32,044 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:38:32,046 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:38:32,046 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:40:31 CET)" executed successfully
+2026-11-25 19:40:31,554 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:42:31 CET)" (scheduled at 2026-11-25 19:40:31.539831+01:00)
+2026-11-25 19:40:31,708 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:40:31,711 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:40:32,100 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:40:32,102 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:40:32,103 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:40:32,103 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:42:31 CET)" executed successfully
+2026-11-25 19:42:31,549 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:44:31 CET)" (scheduled at 2026-11-25 19:42:31.539831+01:00)
+2026-11-25 19:42:31,724 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:42:31,726 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:42:32,046 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:42:32,049 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:42:32,050 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:42:32,050 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:44:31 CET)" executed successfully
+2026-11-25 19:44:31,554 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:46:31 CET)" (scheduled at 2026-11-25 19:44:31.539831+01:00)
+2026-11-25 19:44:31,727 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:44:31,731 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:44:32,078 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:44:32,093 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:44:32,100 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 19.8 nap van hátra.
+2026-11-25 19:44:32,101 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:46:31 CET)" executed successfully
+2026-11-25 19:46:31,550 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:48:31 CET)" (scheduled at 2026-11-25 19:46:31.539831+01:00)
+2026-11-25 19:46:31,753 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:46:31,757 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:46:32,061 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:46:32,064 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:46:32,066 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:46:32,067 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:46:32,067 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:48:31 CET)" executed successfully
+2026-11-25 19:48:31,554 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:50:31 CET)" (scheduled at 2026-11-25 19:48:31.539831+01:00)
+2026-11-25 19:48:31,728 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:48:31,746 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:48:32,036 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:48:32,038 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:48:32,039 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:48:32,039 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:48:32,040 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:50:31 CET)" executed successfully
+2026-11-25 19:50:31,550 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:52:31 CET)" (scheduled at 2026-11-25 19:50:31.539831+01:00)
+2026-11-25 19:50:31,697 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:50:31,708 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:50:32,034 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:50:32,049 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:50:32,060 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:50:32,064 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:50:32,066 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:52:31 CET)" executed successfully
+2026-11-25 19:52:31,552 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:54:31 CET)" (scheduled at 2026-11-25 19:52:31.539831+01:00)
+2026-11-25 19:52:31,729 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:52:31,735 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:52:32,047 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:52:32,048 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:52:32,050 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:52:32,050 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:52:32,050 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:54:31 CET)" executed successfully
+2026-11-25 19:54:31,543 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:56:31 CET)" (scheduled at 2026-11-25 19:54:31.539831+01:00)
+2026-11-25 19:54:31,776 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:54:31,778 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:54:32,091 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:54:32,105 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:54:32,109 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:54:32,111 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:54:32,113 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:56:31 CET)" executed successfully
+2026-11-25 19:56:31,552 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:58:31 CET)" (scheduled at 2026-11-25 19:56:31.539831+01:00)
+2026-11-25 19:56:31,663 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:56:31,667 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:56:32,001 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:56:32,013 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:56:32,025 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:56:32,026 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:56:32,028 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 19:58:31 CET)" executed successfully
+2026-11-25 19:58:31,565 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:00:31 CET)" (scheduled at 2026-11-25 19:58:31.539831+01:00)
+2026-11-25 19:58:31,726 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 19:58:31,730 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 19:58:32,030 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 19:58:32,035 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 19:58:32,041 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 19:58:32,045 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 19:58:32,046 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:00:31 CET)" executed successfully
+2026-11-25 20:00:31,543 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:02:31 CET)" (scheduled at 2026-11-25 20:00:31.539831+01:00)
+2026-11-25 20:00:31,668 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 20:00:31,670 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 20:00:31,997 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 20:00:31,999 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 20:00:32,001 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 20:00:32,002 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 20:00:32,003 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:02:31 CET)" executed successfully
+2026-11-25 20:01:10,879 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a/connection-info "HTTP/1.1 200 OK"
+2026-11-25 20:01:12,240 INFO maintenance.backup: Mentés elkészült: backups\okoshuto_dpg-dbsrahoae00c738s1brg-a_20261125T190111Z.json | rekordok: {'categories': 6, 'products': 3, 'consumption_logs': 3}
+2026-11-25 20:01:12,261 INFO maintenance.backup: Visszaállítás kész: {'categories': 6, 'products': 3, 'consumption_logs': 3}
+2026-11-25 20:01:12,274 INFO maintenance.backup: A mentés ellenőrizve: a helyi próbavisszaállítás sikeres.
+2026-11-25 20:01:41,452 ERROR okoshuto.maintenance: A művelet leállt: Már fut egy példány (zárolófájl: C:\projektek\okoshuto\maintenance\scheduler.lock). Ha biztosan nem fut, töröld a fájlt.
+2026-11-25 20:02:31,548 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:04:31 CET)" (scheduled at 2026-11-25 20:02:31.539831+01:00)
+2026-11-25 20:02:31,691 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 20:02:31,692 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 20:02:32,001 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 20:02:32,002 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 20:02:32,003 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 20:02:32,003 WARNING okoshuto.maintenance: Csere szükséges, de nincs előzetes engedély. Engedélyezés a .env-ben: REPLACE_CONFIRM_DELETE=dpg-dbsrahoae00c738s1brg-a
+2026-11-25 20:02:32,003 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:04:31 CET)" executed successfully
+2026-11-25 20:03:00,126 INFO apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-25 20:03:00,127 INFO apscheduler.scheduler: Added job "scheduled_check" to job store "default"
+2026-11-25 20:03:00,127 INFO apscheduler.scheduler: Scheduler started
+2026-11-25 20:03:00,127 INFO okoshuto.maintenance: Ütemező elindult: ellenőrzés 2 percenként. Leállítás: Ctrl+C
+2026-11-25 20:03:00,128 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:05:00 CET)" (scheduled at 2026-11-25 19:03:00.126200+00:00)
+2026-11-25 20:03:00,349 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 20:03:00,351 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-11-25 20:03:00,641 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 20:03:00,643 INFO okoshuto.maintenance: Adatbázis: okoshuto-db | állapot: available | lejárat: 2026-12-15T13:36:07.902989Z | verzió: 18 | régió: frankfurt
+2026-11-25 20:03:00,645 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 20:03:00,645 INFO okoshuto.maintenance: Engedélyezett csere indul az időzített ellenőrzés alapján: Elérkezett a tervezett karbantartás (2026-11-25T19:45:00+01:00).
+2026-11-25 20:03:00,903 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90 "HTTP/1.1 200 OK"
+2026-11-25 20:03:01,277 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 200 OK"
+2026-11-25 20:03:01,279 INFO okoshuto.maintenance.replace: Csere indul: dpg-dbsrahoae00c738s1brg-a -> okoshuto-db-202611251903 | csomag: free, régió: frankfurt, verzió: 18
+2026-11-25 20:03:01,282 INFO okoshuto.maintenance.replace: [maintenance_on] indul
+2026-11-25 20:03:01,509 INFO httpx: HTTP Request: PUT https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/env-vars/MAINTENANCE_MODE "HTTP/1.1 200 OK"
+2026-11-25 20:03:02,084 INFO httpx: HTTP Request: POST https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys "HTTP/1.1 201 Created"
+2026-11-25 20:03:02,359 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:02,362 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: build_in_progress
+2026-11-25 20:03:12,659 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:12,664 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: build_in_progress
+2026-11-25 20:03:22,997 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:22,999 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: build_in_progress
+2026-11-25 20:03:33,340 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:33,355 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: build_in_progress
+2026-11-25 20:03:43,663 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:43,664 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: build_in_progress
+2026-11-25 20:03:53,982 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:03:53,989 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: update_in_progress
+2026-11-25 20:04:04,304 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:04:04,306 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: update_in_progress
+2026-11-25 20:04:14,622 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:04:14,630 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: update_in_progress
+2026-11-25 20:04:24,960 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dc3j1pbm8hqs73998dlg "HTTP/1.1 200 OK"
+2026-11-25 20:04:24,966 INFO okoshuto.maintenance.replace: Telepítés dep-dc3j1pbm8hqs73998dlg: live
+2026-11-25 20:04:24,968 INFO okoshuto.maintenance.replace: Karbantartási mód: BE
+2026-11-25 20:04:39,990 INFO okoshuto.maintenance.replace: [maintenance_on] kész
+2026-11-25 20:04:39,991 INFO okoshuto.maintenance.replace: [final_backup] indul
+2026-11-25 20:04:40,417 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a/connection-info "HTTP/1.1 200 OK"
+2026-11-25 20:04:41,536 INFO maintenance.backup: Mentés elkészült: backups\okoshuto_dpg-dbsrahoae00c738s1brg-a_20261125T190440Z.json | rekordok: {'categories': 6, 'products': 3, 'consumption_logs': 3}
+2026-11-25 20:04:41,573 INFO maintenance.backup: Visszaállítás kész: {'categories': 6, 'products': 3, 'consumption_logs': 3}
+2026-11-25 20:04:41,601 INFO maintenance.backup: A mentés ellenőrizve: a helyi próbavisszaállítás sikeres.
+2026-11-25 20:04:41,606 INFO okoshuto.maintenance.replace: [final_backup] kész
+2026-11-25 20:04:41,606 INFO okoshuto.maintenance.replace: [delete_old] indul
+2026-11-25 20:04:42,351 INFO httpx: HTTP Request: DELETE https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 204 No Content"
+2026-11-25 20:04:42,544 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 404 Not Found"
+2026-11-25 20:04:42,548 INFO okoshuto.maintenance.replace: A régi adatbázis (dpg-dbsrahoae00c738s1brg-a) törlése befejeződött.
+2026-11-25 20:04:42,552 INFO okoshuto.maintenance.replace: [delete_old] kész
+2026-11-25 20:04:42,552 INFO okoshuto.maintenance.replace: [create_new] indul
+2026-11-25 20:04:42,744 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres?limit=100 "HTTP/1.1 200 OK"
+2026-11-25 20:04:44,610 INFO httpx: HTTP Request: POST https://api.render.com/v1/postgres "HTTP/1.1 201 Created"
+2026-11-25 20:04:44,612 INFO okoshuto.maintenance.replace: Új adatbázis létrehozva: dpg-dc3j2iqfngtc73e4ro30-a (okoshuto-db-202611251903)
+2026-11-25 20:04:44,978 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-11-25 20:04:44,981 INFO okoshuto.maintenance.replace: Új adatbázis dpg-dc3j2iqfngtc73e4ro30-a: creating
+2026-11-25 20:04:55,400 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-11-25 20:04:55,402 INFO okoshuto.maintenance.replace: Új adatbázis dpg-dc3j2iqfngtc73e4ro30-a: creating
+2026-11-25 20:05:00,141 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:05:00 CET)" skipped: maximum number of running instances reached (1)
+2026-11-25 20:05:06,103 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-11-25 20:05:06,109 INFO okoshuto.maintenance.replace: Új adatbázis dpg-dc3j2iqfngtc73e4ro30-a: creating
+2026-11-25 20:05:16,767 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-11-25 20:05:16,770 INFO okoshuto.maintenance.replace: Új adatbázis dpg-dc3j2iqfngtc73e4ro30-a: creating
+2026-11-25 20:05:27,210 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-11-25 20:05:27,213 INFO okoshuto.maintenance.replace: Új adatbázis dpg-dc3j2iqfngtc73e4ro30-a: available
+2026-11-25 20:05:27,217 INFO okoshuto.maintenance.replace: [create_new] kész
+2026-11-25 20:05:27,217 INFO okoshuto.maintenance.replace: [restore_new] indul
+2026-11-25 20:05:27,640 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a/connection-info "HTTP/1.1 200 OK"
+2026-11-25 20:05:28,936 ERROR okoshuto.maintenance.replace: A csere leállt: OperationalError: (psycopg.OperationalError) connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8). A karbantartási mód érvényben marad; a mentés (backups\okoshuto_dpg-dbsrahoae00c738s1brg-a_20261125T190440Z.json) és az állapot megmaradt. Javítás után: replace --resume
+2026-11-25 20:05:28,936 ERROR okoshuto.maintenance: Az időzített feladat hibával leállt.
+Traceback (most recent call last):
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 445, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1340, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 713, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 386, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 675, in __init__
+    self.__connect()
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 932, in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 928, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\projektek\okoshuto\maintenance\controller.py", line 200, in scheduled_check
+    await replace_database(settings, settings.replace_confirm_delete, resume=False)
+  File "C:\projektek\okoshuto\maintenance\controller.py", line 175, in replace_database
+    await run_replace(settings, state, STATE_FILE, BACKUP_DIR, confirm_delete, resume)
+  File "C:\projektek\okoshuto\maintenance\replace.py", line 286, in run_replace
+    await step("restore_new", restore_new)
+  File "C:\projektek\okoshuto\maintenance\replace.py", line 225, in step
+    await action()
+  File "C:\projektek\okoshuto\maintenance\replace.py", line 261, in restore_new
+    await asyncio.to_thread(restore_and_verify, info["externalConnectionString"], backup)
+  File "C:\Users\veres\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\veres\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\maintenance\backup.py", line 253, in restore_and_verify
+    restore_backup(target, backup)
+  File "C:\projektek\okoshuto\maintenance\backup.py", line 140, in restore_backup
+    init_db(engine)
+  File "C:\projektek\okoshuto\backend\database.py", line 51, in init_db
+    Base.metadata.create_all(bind=target or engine)
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\sql\schema.py", line 6766, in create_all
+    bind._run_ddl_visitor(
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3253, in _run_ddl_visitor
+    with self.begin() as conn:
+         ^^^^^^^^^^^^
+  File "C:\Users\veres\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 445, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1340, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 713, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 386, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 675, in __init__
+    self.__connect()
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 932, in __connect
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 928, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projektek\okoshuto\venv\Lib\site-packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-25 20:05:28,993 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:07:00 CET)" executed successfully
+2026-11-25 20:06:43,293 INFO okoshuto.maintenance.replace: Csere folytatása: 202611251903 (kész lépések: ['maintenance_on', 'final_backup', 'delete_old', 'create_new'])
+2026-11-25 20:06:43,294 INFO okoshuto.maintenance.replace: [maintenance_on] már kész, kihagyva
+2026-11-25 20:06:43,295 INFO okoshuto.maintenance.replace: [final_backup] már kész, kihagyva
+2026-11-25 20:06:43,295 INFO okoshuto.maintenance.replace: [delete_old] már kész, kihagyva
+2026-11-25 20:06:43,295 INFO okoshuto.maintenance.replace: [create_new] már kész, kihagyva
+2026-11-25 20:06:43,295 INFO okoshuto.maintenance.replace: [restore_new] indul
+2026-11-25 20:06:43,752 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a/connection-info "HTTP/1.1 200 OK"
+2026-11-25 20:06:44,601 ERROR okoshuto.maintenance.replace: A csere leállt: OperationalError: (psycopg.OperationalError) connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8). A karbantartási mód érvényben marad; a mentés (backups\okoshuto_dpg-dbsrahoae00c738s1brg-a_20261125T190440Z.json) és az állapot megmaradt. Javítás után: replace --resume
+2026-11-25 20:06:44,603 ERROR okoshuto.maintenance: A művelet leállt: (psycopg.OperationalError) connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+Multiple connection attempts failed. All failures were:
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.120.236.187': connection failed: connection to server at "3.120.236.187", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '18.196.138.205': connection failed: connection to server at "18.196.138.205", port 5432 failed: SSL connection has been closed unexpectedly
+- host: 'dpg-dc3j2iqfngtc73e4ro30-a.frankfurt-postgres.render.com', port: 5432, hostaddr: '3.65.142.85': connection failed: connection to server at "3.65.142.85", port 5432 failed: SSL connection has been closed unexpectedly
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-25 20:07:00,130 INFO apscheduler.executors.default: Running job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:09:00 CET)" (scheduled at 2026-11-25 20:07:00.126200+01:00)
+2026-11-25 20:07:00,328 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-11-25 20:07:00,338 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":true}
+2026-11-25 20:07:00,430 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 404 Not Found"
+2026-11-25 20:07:00,433 ERROR okoshuto.maintenance: Az adatbázis állapota nem kérdezhető le: GET /postgres/dpg-dbsrahoae00c738s1brg-a sikertelen: HTTP 404
+2026-11-25 20:07:00,435 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: VÁRAKOZÁS – Az állapot nem kérdezhető le; ez önmagában nem indokol cserét.
+2026-11-25 20:07:00,436 INFO apscheduler.executors.default: Job "scheduled_check (trigger: interval[0:02:00], next run at: 2026-11-25 20:09:00 CET)" executed successfully
+2026-12-14 14:07:45,128 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dbsrahoae00c738s1brg-a "HTTP/1.1 404 Not Found"
+2026-12-14 14:07:45,128 ERROR okoshuto.maintenance: Az adatbázis állapota nem kérdezhető le: GET /postgres/dpg-dbsrahoae00c738s1brg-a sikertelen: HTTP 404
+2026-12-14 14:08:14,910 WARNING okoshuto.maintenance: A backend nem érhető el: ReadTimeout
+2026-12-14 14:08:14,911 INFO okoshuto.maintenance: Backend elérhető: False | Döntés: VÁRAKOZÁS – Az állapot nem kérdezhető le; ez önmagában nem indokol cserét.
+2026-12-14 14:11:43,346 INFO okoshuto.maintenance.replace: Csere folytatása: 202611251903 (kész lépések: ['maintenance_on', 'final_backup', 'delete_old', 'create_new'])
+2026-12-14 14:11:43,350 INFO okoshuto.maintenance.replace: [maintenance_on] már kész, kihagyva
+2026-12-14 14:11:43,350 INFO okoshuto.maintenance.replace: [final_backup] már kész, kihagyva
+2026-12-14 14:11:43,350 INFO okoshuto.maintenance.replace: [delete_old] már kész, kihagyva
+2026-12-14 14:11:43,350 INFO okoshuto.maintenance.replace: [create_new] már kész, kihagyva
+2026-12-14 14:11:43,350 INFO okoshuto.maintenance.replace: [restore_new] indul
+2026-12-14 14:11:44,012 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a/connection-info "HTTP/1.1 200 OK"
+2026-12-14 14:11:48,995 INFO maintenance.backup: Visszaállítás kész: {'categories': 6, 'products': 3, 'consumption_logs': 3}
+2026-12-14 14:11:50,707 INFO maintenance.backup: Az új adatbázis ellenőrizve: tartalom, kapcsolatok, szabály és azonosítók rendben.
+2026-12-14 14:11:50,707 INFO okoshuto.maintenance.replace: [restore_new] kész
+2026-12-14 14:11:50,707 INFO okoshuto.maintenance.replace: [switch_backend] indul
+2026-12-14 14:11:51,162 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a/connection-info "HTTP/1.1 200 OK"
+2026-12-14 14:11:51,420 INFO httpx: HTTP Request: PUT https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/env-vars/DATABASE_URL "HTTP/1.1 200 OK"
+2026-12-14 14:11:52,611 INFO httpx: HTTP Request: POST https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys "HTTP/1.1 201 Created"
+2026-12-14 14:11:53,015 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:11:53,015 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: build_in_progress
+2026-12-14 14:12:03,363 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:03,365 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: build_in_progress
+2026-12-14 14:12:13,774 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:13,776 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: build_in_progress
+2026-12-14 14:12:24,889 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:24,891 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: build_in_progress
+2026-12-14 14:12:35,261 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:35,264 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: update_in_progress
+2026-12-14 14:12:45,642 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:45,643 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: update_in_progress
+2026-12-14 14:12:56,125 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:12:56,126 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: update_in_progress
+2026-12-14 14:13:06,513 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:13:06,517 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: update_in_progress
+2026-12-14 14:13:17,303 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:13:17,305 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: update_in_progress
+2026-12-14 14:13:27,649 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfum3nf3r2c73a5nrvg "HTTP/1.1 200 OK"
+2026-12-14 14:13:27,650 INFO okoshuto.maintenance.replace: Telepítés dep-dcfum3nf3r2c73a5nrvg: live
+2026-12-14 14:13:27,662 INFO okoshuto.maintenance.replace: [switch_backend] kész
+2026-12-14 14:13:27,663 INFO okoshuto.maintenance.replace: [post_check] indul
+2026-12-14 14:13:28,011 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/products "HTTP/1.1 200 OK"
+2026-12-14 14:13:28,019 INFO okoshuto.maintenance.replace: Utóellenőrzés: a backend a visszaállított 3 terméket adja vissza.
+2026-12-14 14:13:28,027 INFO okoshuto.maintenance.replace: [post_check] kész
+2026-12-14 14:13:28,028 INFO okoshuto.maintenance.replace: [record_active] indul
+2026-12-14 14:13:28,030 INFO okoshuto.maintenance.replace: Új aktív adatbázis rögzítve: dpg-dc3j2iqfngtc73e4ro30-a
+2026-12-14 14:13:28,037 INFO okoshuto.maintenance.replace: [record_active] kész
+2026-12-14 14:13:28,041 INFO okoshuto.maintenance.replace: [maintenance_off] indul
+2026-12-14 14:13:28,282 INFO httpx: HTTP Request: PUT https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/env-vars/MAINTENANCE_MODE "HTTP/1.1 200 OK"
+2026-12-14 14:13:29,244 INFO httpx: HTTP Request: POST https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys "HTTP/1.1 201 Created"
+2026-12-14 14:13:29,751 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:13:29,755 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: build_in_progress
+2026-12-14 14:13:40,168 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:13:40,169 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: build_in_progress
+2026-12-14 14:13:50,748 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:13:50,749 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: build_in_progress
+2026-12-14 14:14:01,221 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:01,221 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: build_in_progress
+2026-12-14 14:14:11,556 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:11,559 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: build_in_progress
+2026-12-14 14:14:22,277 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:22,279 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: update_in_progress
+2026-12-14 14:14:32,653 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:32,658 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: update_in_progress
+2026-12-14 14:14:43,028 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:43,036 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: update_in_progress
+2026-12-14 14:14:53,385 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:14:53,387 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: update_in_progress
+2026-12-14 14:15:03,864 INFO httpx: HTTP Request: GET https://api.render.com/v1/services/srv-dbsrc1bl550s73995g90/deploys/dep-dcfumrtg1s2s73bu9mog "HTTP/1.1 200 OK"
+2026-12-14 14:15:03,867 INFO okoshuto.maintenance.replace: Telepítés dep-dcfumrtg1s2s73bu9mog: live
+2026-12-14 14:15:03,868 INFO okoshuto.maintenance.replace: Karbantartási mód: KI
+2026-12-14 14:15:03,879 INFO okoshuto.maintenance.replace: [maintenance_off] kész
+2026-12-14 14:15:03,888 INFO okoshuto.maintenance.replace: A csere sikeresen befejeződött. Új aktív adatbázis: dpg-dc3j2iqfngtc73e4ro30-a
+2026-12-14 14:17:26,434 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-12-14 14:17:26,434 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-12-14 14:17:26,877 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-12-14 14:17:26,880 INFO okoshuto.maintenance: Adatbázis: okoshuto-db-202611251903 | állapot: available | lejárat: 2026-12-25T19:04:43.500591Z | verzió: 18 | régió: frankfurt
+2026-12-14 14:17:26,883 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: NINCS_TEENDŐ – A lejáratig 11.2 nap van hátra.
+2026-12-19 11:41:48,245 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-12-19 11:41:48,247 INFO okoshuto.maintenance: Adatbázis: okoshuto-db-202611251903 | állapot: available | lejárat: 2026-12-25T19:04:43.500591Z | verzió: 18 | régió: frankfurt
+2026-12-19 11:42:17,275 WARNING okoshuto.maintenance: A backend nem érhető el: ReadTimeout
+2026-12-19 11:42:17,278 INFO okoshuto.maintenance: Backend elérhető: False | Döntés: CSERE_SZÜKSÉGES – Közelgő lejárat: 6.3 nap van hátra.
+2026-12-19 11:42:57,748 INFO httpx: HTTP Request: GET https://okoshuto.onrender.com/health "HTTP/1.1 200 OK"
+2026-12-19 11:42:57,750 INFO okoshuto.maintenance: Backend /health: HTTP 200 {"status":"ok","maintenance":false}
+2026-12-19 11:42:57,989 INFO httpx: HTTP Request: GET https://api.render.com/v1/postgres/dpg-dc3j2iqfngtc73e4ro30-a "HTTP/1.1 200 OK"
+2026-12-19 11:42:57,991 INFO okoshuto.maintenance: Adatbázis: okoshuto-db-202611251903 | állapot: available | lejárat: 2026-12-25T19:04:43.500591Z | verzió: 18 | régió: frankfurt
+2026-12-19 11:42:57,996 INFO okoshuto.maintenance: Backend elérhető: True | Döntés: CSERE_SZÜKSÉGES – Közelgő lejárat: 6.3 nap van hátra.

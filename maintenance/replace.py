@@ -24,6 +24,7 @@ from typing import Any
 
 import httpx
 
+from sqlalchemy.exc import OperationalError
 from maintenance.backup import backup_and_verify, read_backup, restore_and_verify
 from maintenance.config import MaintenanceSettings
 from maintenance.render_api import RenderApiError, RenderClient
@@ -33,6 +34,7 @@ logger = logging.getLogger("okoshuto.maintenance.replace")
 
 DEPLOY_FAILED = {"build_failed", "update_failed", "pre_deploy_failed", "canceled", "deactivated"}
 
+EXTERNAL_ACCESS = [{"cidrBlock": "0.0.0.0/0", "description": "karbantarto"}]
 
 class ReplaceError(Exception):
     """A csere nem folytatható; a karbantartási mód érvényben marad."""
@@ -136,6 +138,18 @@ async def ensure_new_postgres(render: RenderClient, run: ReplaceRun) -> str:
 
 
 # --- utóellenőrzés ---------------------------------------------------------
+
+async def allow_external_access(render: RenderClient, postgres_id: str) -> None:
+    """Engedélyezi a külső kapcsolatot az új példányon; ha nem sikerül, útmutatót naplóz."""
+    try:
+        await render.update_postgres(postgres_id, {"ipAllowList": EXTERNAL_ACCESS})
+        logger.info("Külső elérés engedélyezve az új adatbázison (%s).", postgres_id)
+    except RenderApiError as exc:
+        logger.warning(
+            "A külső elérés beállítása nem sikerült (%s). Állítsd be a Render felületén: "
+            "Networking -> PostgreSQL Inbound IP Rules -> 0.0.0.0/0, majd: replace --resume", exc,
+        )
+
 
 async def check_backend_content(backend_url: str, backup: dict[str, Any], timeout: float) -> None:
     """A telepített backend /products végpontja a visszaállított termékeket adja-e vissza."""
@@ -254,11 +268,18 @@ async def run_replace(
                 render, run.new_postgres_id,
                 settings.poll_interval_seconds, settings.postgres_timeout_seconds,
             )
+            await allow_external_access(render, run.new_postgres_id)
 
         async def restore_new() -> None:
             backup = read_backup(Path(run.backup_path))
             info = await render.get_postgres_connection_info(run.new_postgres_id)
-            await asyncio.to_thread(restore_and_verify, info["externalConnectionString"], backup)
+            try:
+                await asyncio.to_thread(restore_and_verify, info["externalConnectionString"], backup)
+            except OperationalError as exc:
+                raise ReplaceError(
+                    "Az új adatbázis kívülről nem érhető el. Ellenőrizd a Render felületén: "
+                    "Networking -> PostgreSQL Inbound IP Rules (0.0.0.0/0), majd: replace --resume"
+                ) from exc
 
         async def switch_backend() -> None:
             info = await render.get_postgres_connection_info(run.new_postgres_id)

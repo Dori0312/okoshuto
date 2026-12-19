@@ -75,6 +75,10 @@ class RenderClient:
         """Új PostgreSQL-példány létrehozása (név, tulajdonos, csomag, verzió, régió...)."""
         return await self._request("POST", "/postgres", json=spec)
 
+    async def update_postgres(self, postgres_id: str, changes: dict[str, Any]) -> dict[str, Any]:
+        """Egy PostgreSQL-példány beállításainak módosítása (pl. engedélyezett IP-címek)."""
+        return await self._request("PATCH", f"/postgres/{postgres_id}", json=changes)
+
     async def delete_postgres(self, postgres_id: str) -> None:
         """Egy PostgreSQL-példány törlése. Visszafordíthatatlan!"""
         await self._request("DELETE", f"/postgres/{postgres_id}")

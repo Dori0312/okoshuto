@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from maintenance.render_api import RenderClient
-from maintenance.replace import ReplaceError, ensure_new_postgres, start_run, wait_for_deploy
+from maintenance.replace import ReplaceError, allow_external_access, ensure_new_postgres, start_run, wait_for_deploy
 from maintenance.state import ReplaceRun
 
 FUTAS_NEVE = "okoshuto-db-202612010900"
@@ -83,3 +83,16 @@ def test_torlesi_engedely_nelkul_nem_indul_csere():
             render, settings=None, source_id="dpg-regi-a", confirm_delete="dpg-MAS-a"
         ))
     assert hivasok == []  # egyetlen API-hívás sem történt
+
+
+@pytest.mark.parametrize("valasz_kod", [200, 400])
+def test_kulso_eleres_engedelyezese_hiba_eseten_sem_all_le(valasz_kod):
+    keresek: list[tuple[str, bytes]] = []
+
+    def kezelo(request: httpx.Request) -> httpx.Response:
+        keresek.append((request.method, request.content))
+        return httpx.Response(valasz_kod, json={})
+
+    futtat(kezelo, lambda render: allow_external_access(render, "dpg-uj-a"))
+    assert keresek[0][0] == "PATCH"
+    assert b"0.0.0.0/0" in keresek[0][1]  # a külső elérés szabálya ment ki

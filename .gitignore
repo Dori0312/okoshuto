@@ -7,7 +7,7 @@ __pycache__/
 .streamlit/secrets.toml
 maintenance/state.json
 backups/
-maintenance/maintenance.log
+maintenance/*.log
 maintenance/replace.lock
 maintenance/state.tmp
 maintenance/scheduler.lock
