@@ -12,17 +12,17 @@ from backend.rules import (
     shopping_list,
 )
 
-MA = date(2026, 11, 14) 
+MA = date(2026, 11, 14)
 
 
 @pytest.mark.parametrize(
     ("lejarat", "elvart"),
     [
-        (None, ExpiryStatus.OK),                              
-        (MA - timedelta(days=1), ExpiryStatus.EXPIRED),       
-        (MA, ExpiryStatus.EXPIRING_SOON),                     
-        (MA + timedelta(days=3), ExpiryStatus.EXPIRING_SOON), 
-        (MA + timedelta(days=4), ExpiryStatus.OK),          
+        (None, ExpiryStatus.OK),
+        (MA - timedelta(days=1), ExpiryStatus.EXPIRED),
+        (MA, ExpiryStatus.EXPIRING_SOON),
+        (MA + timedelta(days=3), ExpiryStatus.EXPIRING_SOON),
+        (MA + timedelta(days=4), ExpiryStatus.OK),
     ],
 )
 def test_expiry_status(lejarat, elvart):

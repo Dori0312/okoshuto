@@ -40,7 +40,7 @@ def client(test_session_factory) -> Iterator[TestClient]:
             db.close()
 
     app.dependency_overrides[get_db] = override_get_db
-    yield TestClient(app) 
+    yield TestClient(app)
     app.dependency_overrides.clear()
 
 
@@ -115,19 +115,4 @@ def test_karbantartasi_modban_az_iras_tiltott_az_olvasas_nem(client, monkeypatch
         assert client.get("/products").status_code == 200
         assert client.get("/health").json()["maintenance"] is True
     finally:
-        get_settings.cache_clear()  # a többi teszt újra a normál beállítást kapja
-
-    def test_karbantartasi_modban_az_iras_tiltott_az_olvasas_nem(client, monkeypatch):
-        from backend.config import get_settings
-
-    monkeypatch.setenv("MAINTENANCE_MODE", "true")
-    get_settings.cache_clear()
-    try:
-        valasz = client.post("/products", json={
-            "name": "Tej", "category_id": 1, "quantity": 1, "unit": "l",
-        })
-        assert valasz.status_code == 503
-        assert client.get("/products").status_code == 200
-        assert client.get("/health").json()["maintenance"] is True
-    finally:
-        get_settings.cache_clear()  # a többi teszt újra a normál beállítást kapja
+        get_settings.cache_clear()

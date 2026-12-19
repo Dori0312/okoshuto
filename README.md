@@ -232,8 +232,8 @@ lefuttatja a teszteket Ubuntun, Python 3.12-vel.
 A hibajavítás bemutatásához a `ci-hibademo` ágon szándékosan elrontottam a lejárati
 szabályt: az `expiry_status` függvényben a `<` helyett `<=` szerepelt, ezért a ma
 lejáró termék `LEJÁRT` lett `HAMAROSAN_LEJÁR` helyett. A paraméterezett teszt
-határesete elbukott (sikertelen futás: IDE_A_PIROS_FUTÁS_LINKJE). A feltétel
-visszaállítása után minden teszt újra lefutott (sikeres futás: IDE_A_ZÖLD_FUTÁS_LINKJE).
+határesete elbukott (sikertelen futás: https://github.com/Dori0312/okoshuto/actions/runs/43710795557). A feltétel
+visszaállítása után minden teszt újra lefutott (sikeres futás: https://github.com/Dori0312/okoshuto/actions/runs/43711288575).
 
 ## Tervezési döntések
 
