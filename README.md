@@ -1,71 +1,75 @@
 # Okoshűtő
 
-Python-beadandó – Multi paradigmás programozási nyelvek gyakorlat, 2026/2027. tanév I. félév
+Python-beadandó
 
-## Az alkalmazás
+- Felület: https://okoshuto.streamlit.app
+- Backend: https://okoshuto.onrender.com (API-dokumentáció: `/docs`)
 
-### Cél
-Az Okoshűtő nyilvántartja a hűtőben lévő termékeket (mennyiség, lejárati dátum),
-rögzíti a fogyasztást, és ebből javaslatot ad arra, mit kell előbb elfogyasztani,
-és mit kell megvenni.
+## Az alkalmazásról
 
-### Fő funkciók
-- termékek felvétele, listázása, szűrése kategóriára és lejárati státuszra
-- fogyasztás rögzítése (a készlet csökken, a fogyasztás naplózódik)
-- lejárati státusz minden termékre: `LEJÁRT` / `HAMAROSAN_LEJÁR` / `RENDBEN`
-- bevásárlólista a fogyasztási szokások alapján
-- az elfogyott termékek alapból rejtettek, megjelenítve pirossal jelöltek
-- lejárt vagy elfogyott termékek kidobása (törlés megerősítéssel)
-- diagram: termékek száma kategóriánként, lejárati státusz szerint
+Az Okoshűtő egy egyszerű nyilvántartás arról, mi van a hűtőben. Minden terméknél
+tárolom a mennyiséget és a lejárati dátumot, és rögzíthető, mennyi fogyott belőle.
+Ebből az alkalmazás megmutatja, mi járt le vagy jár le hamarosan, és bevásárlólistát
+készít arról, mit kellene megvenni.
 
-### Témaspecifikus szabály (`backend/rules.py`)
+A felületen lehet terméket felvenni, fogyasztást rögzíteni, a lejárt vagy elfogyott
+termékeket kidobni, a listát kategóriára és lejárati állapotra szűrni, és van egy
+diagram a termékek számáról kategóriánként. Az elfogyott termékek alapból rejtve
+vannak, és ha megjelenítem őket, pirossal látszanak.
 
-| | |
-|---|---|
-| **Bemenet** | termékek, az utolsó 14 nap fogyasztása, referencia-dátum, küszöbértékek |
-| **Eredmény 1** | lejárati státusz: lejárt, ha a lejárat a referencia-nap előtt van; hamarosan lejár, ha legfeljebb 3 napon belül (a mai nap is) |
-| **Eredmény 2** | bevásárlólista: az a termék kerül rá, amely a napi átlagfogyás alapján 3 napon belül kifogy, vagy a minimum mennyiség alá esett; javasolt mennyiség = 7 napi fogyasztás (de legalább a minimum) − meglévő készlet |
-| **Feltételek** | a lejárt termék nem számít készletnek |
-| **Korlátok** | fogyasztási adat nélkül csak a minimum mennyiség számít; lejárati dátum nélküli termék mindig `RENDBEN`; negatív mennyiség esetén `ValueError` |
+Az adatokat a felületen viszem fel, ezek kitalált mintaadatok. A kategóriákat
+(tejtermék, zöldség, hús, felvágott, tojás, üdítő) a backend indításkor tölti be
+a `backend/seed.py`-ból.
 
-### Adatforrások
-Saját adatbevitel a Streamlit-felületen (vagy közvetlenül az API-n) keresztül.
-A kategóriákat (`Tejtermék`, `Zöldség`, `Hús`, `Felvágott`, `Tojás`, `Üdítő`)
-a `backend/seed.py` tölti be a backend indulásakor. A termékadatok fiktív
-mintaadatok; valós személyes adatot az alkalmazás nem használ.
+### A feldolgozási szabály (`backend/rules.py`)
 
-### Komponensek
-- **Backend:** FastAPI (`backend/`) – REST API, adatellenőrzés, a feldolgozás vezérlése
-- **Adatbázis:** SQLAlchemy ORM; helyben SQLite, a felhőben PostgreSQL
-- **Frontend:** Streamlit (`frontend/`) – csak a saját API-t hívja, az adatbázist közvetlenül nem éri el
-- **Karbantartó program:** (`maintenance/`) – *(készül)*
+A szabály két dolgot számol:
 
-### Adatút (példa: bevásárlólista)
-Streamlit (`frontend/app.py`, `page_shopping_list`) → `ApiClient.get_shopping_list()`
-→ `GET /shopping-list` → `main.shopping_list()` → `FridgeService.shopping_list()`
-(adatok betöltése az adatbázisból) → `rules.shopping_list()` (számítás)
-→ JSON-válasz → táblázat a felületen
+- **Lejárati állapot:** egy termék `LEJÁRT`, ha a lejárati dátuma a vizsgált nap
+  előtt van, `HAMAROSAN_LEJÁR`, ha legfeljebb 3 napon belül lejár (a mai nap is ide
+  tartozik), egyébként `RENDBEN`. Ha nincs lejárati dátum (pl. só), mindig `RENDBEN`.
+- **Bevásárlólista:** az utolsó 14 nap fogyasztásából napi átlagot számolok. Egy termék
+  akkor kerül a listára, ha az átlag alapján 3 napon belül kifogy, vagy ha a mennyisége
+  a beállított minimum alá esett. A javasolt mennyiség 7 napra elegendő fogyasztás
+  (de legalább a minimum), mínusz ami még megvan.
+
+A lejárt termék nem számít készletnek, így az is felkerülhet a listára. Ha nincs
+fogyasztási adat, csak a minimum számít. Negatív mennyiségre a szabály hibát ad.
+
+### Felépítés
+
+- `backend/`: FastAPI backend, SQLAlchemy ORM-mel. Helyben SQLite-ot, a felhőben
+  PostgreSQL-t használ.
+- `frontend/`: Streamlit felület. Csak a saját API-t hívja, az adatbázishoz nem nyúl.
+- `maintenance/`: a karbantartó program, amely a backendtől külön, a saját gépemen fut.
+
+Egy kérés útja például a bevásárlólistánál: a Streamlit `page_shopping_list` függvénye
+az `ApiClient`-en keresztül meghívja a `GET /shopping-list` végpontot. A végpont a
+`FridgeService.shopping_list()` metódust hívja, ez betölti az adatokat az adatbázisból,
+és átadja a `rules.shopping_list()` függvénynek. Az eredmény JSON-ként megy vissza,
+a felület pedig táblázatban mutatja.
 
 ### Paradigmák
-- **Funkcionális:** a `backend/rules.py` függvényei (`expiry_status`, `daily_usage`,
-  `usable_quantity`, `evaluate_product`, `shopping_list`) tiszták: nem módosítják
-  a bemenetüket (`frozen` dataclassok), és nem végeznek adatbázis-, fájl- vagy
-  hálózati műveletet. Ugyanilyen a `database.normalize_database_url()` és a
-  felület `highlight_empty()` függvénye is.
-- **Objektumorientált:** a `backend/services.py` `FridgeService` osztálya kezeli
-  a lekérdezéseket, a módosításokat és a tranzakciókat (commit/rollback), és ez
-  hívja meg a szabályt. A `frontend/api_client.py` `ApiClient` osztálya fogja
-  össze a felület összes HTTP-kérését, időkorláttal és hibakezeléssel.
-- **Procedurális:** a `seed.seed_categories()` lépésenkénti adatbetöltése;
-  a karbantartó program munkafolyamata – *(készül)*
+
+- **Funkcionális:** a `rules.py` függvényei (`expiry_status`, `daily_usage`,
+  `usable_quantity`, `evaluate_product`, `shopping_list`) és a karbantartás döntését
+  hozó `decisions.decide()` tiszta függvények: nem írnak adatbázisba vagy fájlba, és
+  nem módosítják a bemenetüket (a bemeneti adatok `frozen` dataclassok). A „mai napot”
+  is paraméterként kapják, ezért könnyű őket tesztelni.
+- **Objektumorientált:** a `FridgeService` osztály (`backend/services.py`) kezeli a
+  lekérdezéseket, a módosításokat és a tranzakciókat. Az `ApiClient`
+  (`frontend/api_client.py`) a felület HTTP-kéréseit fogja össze, a `RenderClient`
+  (`maintenance/render_api.py`) pedig a Render API aszinkron hívásait.
+- **Procedurális:** a karbantartó program munkafolyamatai lépésenként futnak, például
+  a csere a `replace.py` `run_replace()` függvényében, vagy a mentés és ellenőrzés a
+  `backup.backup_and_verify()`-ban.
 
 ## Használat
 
-### Követelmények
-- Python 3.12.16 (helyben, a Renderen és a Streamlit Cloudon is)
-- A függőségek pontos verziói: `requirements.txt`
+Python 3.12.16 kell hozzá, a csomagok pontos verziói a `requirements.txt`-ben vannak.
 
-### Telepítés (Windows, PowerShell)
+Telepítés Windowson (PowerShell):
+
 ```
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -73,124 +77,200 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-**Windows 11 megjegyzések** (az Intelligens alkalmazásvezérlés miatt):
-- Ha letiltja a `pip.exe`, `uvicorn.exe` stb. indítófájlokat, minden parancs
-  `python -m ...` formában futtatható.
-- A pyarrow egyik DLL-jét is letilthatja, ilyenkor a Streamlit-felület nem indul
-  (`DLL load failed while importing _compute`). Megoldás: az Intelligens
-  alkalmazásvezérlés kikapcsolása, vagy Linux-környezet (pl. GitHub Codespaces)
-  használata. A felhős telepítést (Linux) ez nem érinti.
+Nálam a Windows 11 Intelligens alkalmazásvezérlése letiltotta a `pip.exe` és a
+`uvicorn.exe` indítófájlokat, ezért minden parancsot `python -m ...` formában futtatok.
+Ugyanez a funkció a pyarrow egyik DLL-jét is letiltotta, ami miatt a Streamlit nem
+indult (`DLL load failed while importing _compute`). Ezt az alkalmazásvezérlés
+kikapcsolásával oldottam meg. A felhős (linuxos) telepítést ez nem érinti.
 
-### Beállítások
-A beállítások a `.env` fájlban vannak (minta: `.env.example`):
-- `DATABASE_URL`: az adatbázis címe; alapértéke a helyi SQLite-fájl (`sqlite:///./okoshuto.db`)
-- `API_BASE_URL`: a backend címe a felület számára (helyben `http://127.0.0.1:8000`)
-- `LOG_LEVEL`: a naplózás szintje (pl. `INFO`)
+A beállítások a `.env` fájlban vannak (minta: `.env.example`). A `DATABASE_URL` az
+adatbázis címe, alapból a helyi `okoshuto.db` SQLite-fájl. Az `API_BASE_URL` a
+backend címe a felület számára. A helyi és a felhős környezet külön adatbázist
+használ, ezért a helyben felvett adatok a felhőben nem látszanak.
 
-A helyi és a felhős környezet külön adatbázist használ, ezért a helyben felvett
-adatok nem jelennek meg a felhőben, és fordítva. A helyi környezet kísérletezésre,
-a felhős a bemutatásra szolgál.
+A táblákat és a kategóriákat a backend induláskor magától létrehozza
+(külön is futtatható: `python -m backend.seed`).
 
-### Adatbázis-inicializálás
-A táblákat és a kategóriákat a backend induláskor automatikusan létrehozza.
-Külön is futtatható: `python -m backend.seed`
+Az egészet egy paranccsal lehet indítani:
 
-### Indítás
-A komponensek külön terminálból indulnak, a projekt gyökérkönyvtárából:
-- Backend: `python -m uvicorn backend.main:app --reload`
-  (API-dokumentáció: http://127.0.0.1:8000/docs)
-- Frontend: `python -m streamlit run frontend/app.py` (http://localhost:8501)
-- Tesztek: `python -m pytest`
-- Indítószkript: *(készül)*
+```
+python start.py
+```
 
-### API-végpontok
+Ez elindítja a backendet (http://127.0.0.1:8000/docs) és a felületet
+(http://localhost:8501), utána lefuttat egy karbantartási ellenőrzést. Az ellenőrzés
+csak olvas, cserét nem indít. Ctrl+C mindent leállít. A két rész külön is indítható:
+`python -m uvicorn backend.main:app --reload` és `python -m streamlit run frontend/app.py`.
 
-| Metódus | Útvonal | Leírás |
+### Végpontok
+
+| Metódus | Útvonal | Mit csinál |
 |---|---|---|
-| GET | `/categories` | kategóriák listája |
-| GET | `/products` | termékek; szűrés: `category_id`, `status` |
-| GET | `/products/{product_id}` | egy termék részletei (404, ha nincs) |
-| POST | `/products` | új termék (201; 404, ha nincs ilyen kategória; 422 hibás adatra) |
-| DELETE | `/products/{product_id}` | termék kidobása a fogyasztási naplójával együtt (204; 404, ha nincs) |
-| POST | `/products/{product_id}/consumptions` | fogyasztás rögzítése (409, ha több fogyna, mint amennyi van) |
-| GET | `/shopping-list` | bevásárlólista; opcionális `reference_date` |
-| GET | `/health` | állapotellenőrzés |
+| GET | `/categories` | kategóriák |
+| GET | `/products` | termékek, szűrhető `category_id` és `status` szerint |
+| GET | `/products/{id}` | egy termék (404, ha nincs) |
+| POST | `/products` | új termék (422 hibás adatra, 404 nem létező kategóriára) |
+| DELETE | `/products/{id}` | termék kidobása a fogyasztásaival együtt |
+| POST | `/products/{id}/consumptions` | fogyasztás (409, ha több fogyna, mint amennyi van) |
+| GET | `/shopping-list` | bevásárlólista |
+| GET | `/health` | állapot és karbantartási mód |
 
-### Felhős elérés és üzemeltetési korlátok
-- **Frontend (Streamlit Community Cloud):** https://okoshuto.streamlit.app
-- **Backend (Render):** https://okoshuto.onrender.com (API-dokumentáció: `/docs`)
-- **Adatbázis:** Render PostgreSQL 18 (Frankfurt), ingyenes csomag
+Karbantartási módban az író végpontok 503-at adnak, az olvasás működik.
 
-**Korlátok:**
-- A Render ingyenes webszolgáltatása 15 perc inaktivitás után leáll; az első kérés
-  ilyenkor kb. 1 percig tarthat. A bemutató előtt az alkalmazást el kell indítani.
-- Az ingyenes PostgreSQL-példány 30 nap után lejár, és egyszerre csak egy lehet
-  belőle. A cseréjét a karbantartó program végzi (lásd: Karbantartás).
-- A frontend a backend címét a Streamlit Cloud *Secrets* beállításából olvassa
-  (`API_BASE_URL`), a backend az adatbázis címét a Render környezeti változójából
-  (`DATABASE_URL`). Egyik sincs a kódban vagy a Git-tárolóban.
-- A `main` ágra történő `push` után a Render és a Streamlit Cloud automatikusan
-  újratelepít.
+### Felhő és korlátok
+
+A felület a Streamlit Community Cloudon, a backend és a PostgreSQL 18 adatbázis a
+Renderen fut, mindkettő ingyenes csomagban, Frankfurtban. A felület a backend címét
+a Streamlit Secrets-ből, a backend az adatbázis címét a Render környezeti változójából
+olvassa, ezek nincsenek a kódban.
+
+Az ingyenes Render-szolgáltatás 15 perc inaktivitás után elalszik, utána az első kérés
+kb. egy percig tart, ezért a bemutató előtt érdemes megnyitni. Az ingyenes adatbázis
+30 nap után lejár, és egyszerre csak egy lehet belőle. Ezt kezeli a karbantartó program.
+A mostani adatbázis 2026. december 25-én jár le.
 
 ## Karbantartás
-*(készül)*
+
+A karbantartó program a Render API-n keresztül ellenőrzi az adatbázist, és ha kell,
+lecseréli egy újra úgy, hogy az adatok megmaradnak. A gépemről fut, a beállításai a
+`.env`-ben vannak:
+
+- `RENDER_API_KEY`: Render API-kulcs (Services és Postgres írási joggal, Deploys:
+  olvasás és telepítés indítása)
+- `RENDER_SERVICE_ID`, `RENDER_POSTGRES_ID`: a backend és a kiinduló adatbázis azonosítója
+- `BACKEND_URL`: a telepített backend címe
+- `EXPIRY_WARNING_DAYS`: hány nappal a lejárat előtt jelezzen (alapból 7)
+- `PLANNED_MAINTENANCE_AT`: opcionális tervezett karbantartási időpont, időzónával
+- `CHECK_INTERVAL_MINUTES`: az időzített ellenőrzés időköze (alapból 60 perc)
+- `REPLACE_CONFIRM_DELETE`: engedély az automatikus cserére. Az aktív adatbázis pontos
+  azonosítóját kell megadni, enélkül a program nem töröl semmit.
+
+Parancsok:
+
+```
+python -m maintenance.controller check       # egyszeri ellenőrzés
+python -m maintenance.controller backup      # mentés és ellenőrzés
+python -m maintenance.controller preflight   # próba törlés és létrehozás nélkül
+python -m maintenance.controller replace --confirm-delete <dpg-azonosító>
+python -m maintenance.controller replace --resume
+python -m maintenance.controller run         # időzített ellenőrzés (Ctrl+C-ig)
+```
+
+Az ellenőrzés egyszerre, aszinkron módon kérdezi le a Render API-tól az adatbázis
+állapotát és lejáratát, és a backend `/health` végpontját (`httpx.AsyncClient`,
+`asyncio.gather`). A program cserét javasol, ha elérkezett a tervezett karbantartás,
+vagy ha a lejáratig legfeljebb 7 nap van hátra. Kapcsolódási hiba miatt nem cserél.
+Az időzítést APScheduler végzi. Csere csak akkor indul, ha van engedély, és nincs
+befejezetlen korábbi csere.
+
+A csere lépései: karbantartási mód bekapcsolása (a backend `MAINTENANCE_MODE=true`
+beállítással újratelepül, és nem enged írni), végső mentés és ellenőrzése, a régi
+adatbázis törlése, új létrehozása és a külső elérés engedélyezése, visszaállítás és
+ellenőrzés, a backend átállítása az új adatbázisra, ellenőrzés a backend `/products`
+végpontján, végül a karbantartási mód kikapcsolása.
+
+A visszaállítás után ellenőrzöm a rekordok tartalmát, a kapcsolatokat, azt, hogy a
+bevásárlólista-szabály ugyanazt adja-e, és egy próbaírással azt, hogy az új rekordok
+nem kapnak-e ütköző azonosítót.
+
+Minden elvégzett lépés bekerül a `maintenance/state.json` fájlba. Ha a csere
+megszakad, a karbantartási mód bekapcsolva marad, és a `replace --resume` onnan
+folytatja, ahol abbamaradt. Egyszerre csak egy csere és egy ütemező futhat
+(zárolófájlokkal). Ha egy időtúllépés miatt nem tudni, létrejött-e az új adatbázis,
+a program név alapján megkeresi, és nem hoz létre még egyet.
+
+A mentések JSON-fájlok a `backups/` mappában, a nevükben a forrás azonosítójával és
+az időponttal. A napló a `maintenance/maintenance.log`. Egyik sem kerül fel GitHubra.
+
+### A cserepróba
+
+A teljes cserepróba naplója a [`docs/csereproba_naplo.log`](docs/csereproba_naplo.log)
+fájlban van.
+
+November 25-én az ütemezőt 2 perces időközzel és 19:45-re tervezett karbantartással
+indítottam. Néhány `NINCS_TEENDŐ` eredményű ellenőrzés után a tervezett időpont
+után magától elindította a cserét. A karbantartási mód, a mentés, a régi adatbázis
+törlése és az új létrehozása lefutott, de a visszaállítás nem tudott kapcsolódni az
+új adatbázishoz (`SSL connection has been closed unexpectedly`).
+
+Kiderült, hogy az API-val létrehozott adatbázis alapból minden külső kapcsolatot
+tilt, a régit pedig még a felületen hoztam létre, ahol ez engedélyezve volt. A program
+a hibánál leállt, a karbantartási mód bekapcsolva maradt, a mentés és az állapot
+megmaradt.
+
+December 14-én a Render felületén engedélyeztem a külső elérést, és a
+`replace --resume` folytatta a cserét: visszaállította az adatokat (6 kategória,
+3 termék, 3 fogyasztás), átállította a backendet, ellenőrizte, hogy a backend a
+visszaállított termékeket adja vissza, és kikapcsolta a karbantartási módot. Az új
+aktív adatbázis az `okoshuto-db-202611251903`. Utána a kódot is javítottam: a program
+most az új adatbázis létrehozása után maga engedélyezi a külső elérést.
 
 ## Ellenőrzések
-- **Tesztek futtatása:** `python -m pytest`
-- **Egységtesztek** (`tests/test_rules.py`): a szabály normál esete, határesetei
-  (`@pytest.mark.parametrize`) és hibás bemenete, kézzel kiszámolt elvárt eredményekkel.
-- **API-integrációs tesztek** (`tests/test_api.py`): FastAPI `TestClient`-tel,
-  minden teszthez újonnan létrehozott SQLite-tesztadatbázissal (a `get_db` függőség
-  felülírásával). Ellenőrzik a termékfelvételt, a visszaolvasást, a fogyasztást,
-  az adatbázis állapotát, a bevásárlólistát, a kidobást és a hibás kérések
-  státuszkódjait. A tesztek nem érik el a fejlesztői vagy a felhős adatbázist.
-- **GitHub Actions:** minden `push` és `pull_request` után lefut a teljes tesztcsomag
-  (`.github/workflows/tests.yml`, Ubuntu, Python 3.12).
-- **Dokumentált hibajavítás** (a `ci-hibademo` ágon, amely nincs a felhős telepítéshez kötve):
-  - **Tünet:** a CI elbukott; a `test_expiry_status` paraméterezett teszt határesete
-    (a ma lejáró termék) `HAMAROSAN_LEJÁR` helyett `LEJÁRT` eredményt kapott.
-    Sikertelen futás: IDE_A_PIROS_FUTÁS_LINKJE
-  - **Ok:** a `rules.expiry_status` függvényben a `expiry_date < reference_date`
-    feltétel helyett `<=` szerepelt (szándékosan előidézett „eggyel elcsúszás” hiba).
-  - **Javítás:** a feltétel visszaállítása `<`-re.
-  - **Ellenőrzés:** a CI újra lefutott, minden teszt sikeres.
-    Sikeres futás: IDE_A_ZÖLD_FUTÁS_LINKJE
+
+A tesztek a `python -m pytest` paranccsal futnak, jelenleg 44 teszt van:
+
+- `test_rules.py`: a szabály normál esete, határesetei (paraméterezett teszttel) és
+  hibás bemenete, kézzel kiszámolt elvárt értékekkel
+- `test_api.py`: integrációs tesztek `TestClient`-tel, minden tesztnél új
+  SQLite-tesztadatbázissal (termék felvétele és visszaolvasása, fogyasztás, az
+  adatbázis állapota, bevásárlólista, kidobás, hibás kérések, karbantartási mód)
+- `test_maintenance.py`, `test_scheduler.py`: a karbantartási döntések, átmeneti
+  szolgáltatói hiba utáni újrapróbálkozás, és hogy engedély nélkül nincs csere
+- `test_backup.py`: mentés és visszaállítás, hiányzó vagy hibás mentés
+- `test_replace.py`: félbeszakadt létrehozás utáni újrafuttatás, sikertelen telepítés,
+  törlési engedély
+
+A Render API-hívásokat a tesztekben helyettesített válaszok pótolják, a tesztek nem
+nyúlnak a felhőhöz.
+
+A GitHub Actions (`.github/workflows/tests.yml`) minden push és pull request után
+lefuttatja a teszteket Ubuntun, Python 3.12-vel.
+
+A hibajavítás bemutatásához a `ci-hibademo` ágon szándékosan elrontottam a lejárati
+szabályt: az `expiry_status` függvényben a `<` helyett `<=` szerepelt, ezért a ma
+lejáró termék `LEJÁRT` lett `HAMAROSAN_LEJÁR` helyett. A paraméterezett teszt
+határesete elbukott (sikertelen futás: IDE_A_PIROS_FUTÁS_LINKJE). A feltétel
+visszaállítása után minden teszt újra lefutott (sikeres futás: IDE_A_ZÖLD_FUTÁS_LINKJE).
 
 ## Tervezési döntések
-1. **A referencia-dátum paraméter.** A szabály a „mai napot” paraméterként kapja,
-   nem a `date.today()`-ből veszi. Alternatíva a rendszeridő közvetlen használata
-   lett volna, de akkor a függvény nem lenne tiszta, és a tesztek eredménye
-   napról napra változna. Korlát: a hívónak kell megadnia a dátumot.
-2. **A lejárt termék nem számít készletnek.** Így a lejárt termék felkerülhet
-   a bevásárlólistára. Alternatíva a teljes mennyiség figyelembevétele lett volna,
-   de az hamisan mutatná a használható készletet.
-3. **Elfogyás és kidobás külön kezelése.** A fogyasztás csak a mennyiséget csökkenti,
-   a termék 0 mennyiséggel is megmarad, mert a bevásárlólista szabálya éppen az
-   elfogyott termék fogyasztási előzményéből számol. A felület az elfogyott
-   termékeket alapból elrejti, megjelenítve pirossal jelöli. A végleges eltávolítás
-   külön művelet (kidobás, `DELETE`): minden termék egy konkrét csomagot jelent,
-   az újonnan vásárolt termék új rekord saját előzménnyel, így a kidobott termék
-   naplójára már nincs szükség, és vele együtt törlődik. Alternatíva az automatikus
-   törlés (elveszne az előzmény) vagy a logikai törlés (`deleted` jelző; megőrizné
-   az előzményt, de bonyolítaná a lekérdezéseket). A véletlen törlés ellen a felület
-   megerősítést kér.
 
-### Ismert korlátok
-- Ugyanaz a termék többször is felvehető (pl. két külön doboz tej eltérő lejárattal);
-  a rendszer ezeket külön termékként kezeli, és nem vonja össze.
-- A fogyasztási előzmény termékpéldányhoz kötődik, nem terméktípushoz, ezért
-  egy újonnan vásárolt termék bevásárlólista-javaslata nulláról indul.
+**A szabály a vizsgált napot paraméterként kapja.** Egyszerűbb lett volna a
+`date.today()`-t használni, de akkor a függvény nem lenne tiszta, a tesztek
+eredménye napról napra változna, és visszaállítás után sem tudnám ugyanarra a napra
+ellenőrizni a szabályt. Hátránya, hogy a hívónak mindig meg kell adnia a dátumot.
+
+**Az elfogyott termék nem törlődik.** A fogyasztás csak a mennyiséget csökkenti,
+mert a bevásárlólista éppen az elfogyott termék fogyasztásaiból számol. Ha törölném,
+a termék a listáról is eltűnne. A felület ezért csak elrejti őket, a végleges
+törlés külön művelet (kidobás), megerősítéssel. Hátránya, hogy idővel felgyűlhetnek
+a régi termékek.
+
+**Saját JSON-mentés `pg_dump` helyett.** A `pg_dump`-hoz a szerverrel egyező,
+18-as PostgreSQL-eszközt kellett volna telepítenem Windowsra. A saját mentés csak
+Pythont igényel, olvasható, és ugyanaz a visszaállítás működik a felhős
+PostgreSQL-lel és a helyi próba-adatbázissal is. Mivel az ingyenes csomagban előbb
+törölni kell a régi adatbázist, minden lépést elmentek, hogy a csere bárhol
+megszakadva is folytatható legyen. Hátránya, hogy csak az alkalmazás saját tábláit
+menti.
+
+Ismert korlátok: ugyanaz a termék többször is felvehető; a fogyasztási előzmény
+termékpéldányhoz tartozik, nem terméktípushoz; a csere közben, a régi adatbázis
+törlése és az átállítás között az olvasás sem működik; az adatbázis külső elérése
+minden IP-címről engedélyezett (jelszóval), mert a karbantartó program otthoni,
+változó IP-című gépről fut.
 
 ## Források és AI-használat
-- **AI-eszköz:** Claude (Anthropic).
-- **Felhasználás:** a projekt szerkezetének és lépéseinek megtervezése; a kód nagy
-  részének lépésenkénti elkészítése magyarázatokkal; hibakeresés (pl. a Windows
-  alkalmazásvezérlése miatti telepítési hibák, Git-problémák); a felhős telepítés
-  lépéseinek végigvezetése.
-- **Ellenőrzés:** a kód átolvasása és megértése, egységtesztek és integrációs tesztek
-  futtatása helyben és a GitHub Actionsben, a végpontok kézi kipróbálása a `/docs`
-  oldalon, a felület kipróbálása helyben és a felhőben, szándékosan elrontott
-  teszttel a tesztek működésének ellenőrzése.
-- **Átvett kód:** nincs; a megoldás a hivatalos FastAPI-, SQLAlchemy-, Streamlit-
-  és pytest-dokumentáció mintáit követi.
-- **Bővítések:** *(készül)*
+
+A projekthez a Claude-ot használtam. A kód nagy részét ezzel oldottam,
+lépésenként írtuk meg. A hibakeresésben is
+használtam és a felhős telepítésen és a karbantartás
+beállításához is. 
+Az elkészült kódot átnéztem, a teszteket helyben és a GitHub Actionsben is
+lefuttattam, a végpontokat a `/docs` oldalon, a felületet helyben és a felhőben
+kipróbáltam, a karbantartó parancsokat a valódi Render-környezeten futtattam.
+Egy szándékosan elrontott teszttel azt is ellenőriztem, hogy a tesztek tényleg
+elkapják-e a hibát.
+
+Más forrásból kódot nem vettem át, a megoldás a FastAPI, SQLAlchemy, Streamlit,
+APScheduler, httpx és pytest dokumentációjának mintáit követi. Választható
+többletfeladatot nem készítettem.
